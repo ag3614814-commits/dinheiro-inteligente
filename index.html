@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinheiro Inteligente</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101d32;color:#26364a;font-family:Georgia,serif}
+header{text-align:center;color:white;padding:25px 10px}
+header h1{letter-spacing:3px;margin:5px}
+header p{color:#d8e3f0;font-family:Arial}
+main{max-width:650px;margin:10px auto;padding:12px}
+.book{background:#fffaf0;min-height:440px;border-radius:5px 18px 18px 5px;padding:35px 27px;box-shadow:8px 10px 25px #0007;border-left:8px solid #d4a94d;position:relative}
+.book:after{content:"";position:absolute;right:0;top:0;height:100%;width:12px;background:#eee5d4}
+.page-number{color:#a17b34;text-align:center;margin-top:28px;font-family:Arial;font-size:13px}
+h2{color:#18385d;font-size:25px}
+.book p{font-size:18px;line-height:1.7}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0}
+button{background:#d5a744;color:#14243b;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;font-size:15px}
+button:disabled{opacity:.35}
+#count{color:white;font-family:Arial}
+.hint{text-align:center;color:#cbd7e5;font:13px Arial}
+footer{text-align:center;color:#b9c7d8;padding:20px;font:13px Arial}
+</style>
+</head>
+<body>
+<header>
+<h1>DINHEIRO INTELIGENTE</h1>
+<p>Aprenda a cuidar melhor do seu dinheiro</p>
+</header>
+<main>
+<div class="book" id="book">
+<div id="content"></div>
+<div class="page-number" id="number"></div>
+</div>
+<div class="controls">
+<button id="back" onclick="change(-1)">← Voltar</button>
+<span id="count">Página 1 de 30</span>
+<button id="forward" onclick="change(1)">Avançar →</button>
+</div>
+<p class="hint">Você também pode deslizar o dedo para trocar as páginas.</p>
+</main>
+<footer>Dinheiro Inteligente • Educação financeira</footer>
+<script>
+const pages=[
+["DINHEIRO INTELIGENTE","Um guia prático para aprender a organizar seu dinheiro, economizar e construir bons hábitos financeiros."],
+["Boas-vindas","Cuidar do dinheiro é uma habilidade que pode ser aprendida. Este livro apresenta ideias simples para tomar decisões financeiras melhores."],
+["O que é educação financeira?","É aprender a ganhar, organizar, economizar e utilizar o dinheiro com responsabilidade. Conhecimento financeiro ajuda nas escolhas do dia a dia."],
+["Conheça seu dinheiro","Antes de organizar suas finanças, entenda quanto dinheiro entra e quanto sai. Conhecer esses valores é o primeiro passo."],
+["Necessidade ou desejo?","Necessidade é algo importante, como alimentação. Desejo é algo que você gostaria de ter, mas pode esperar. Aprender a diferença ajuda a decidir."],
+["Crie um orçamento","Anote o dinheiro que recebe e os gastos que realiza. Um orçamento permite enxergar para onde o dinheiro está indo."],
+["Anote seus gastos","Registre pequenas e grandes despesas. No fim do mês, observe quais gastos poderiam ser reduzidos."],
+["Economizar é um hábito","Guardar um pouco com frequência pode fazer diferença. Não é necessário começar com grandes quantias."],
+["Defina objetivos","Tenha metas claras, como comprar um livro ou guardar dinheiro para algo importante. Uma meta ajuda a manter o foco."],
+["Planeje suas compras","Antes de comprar, pergunte se realmente precisa do produto. Compare opções e pense se vale a pena."],
+["Pesquise preços","O mesmo produto pode ter preços diferentes em lojas diferentes. Pesquisar evita pagar mais sem necessidade."],
+["Cuidado com compras por impulso","Comprar sem pensar pode causar arrependimento. Espere um pouco e avalie se a compra realmente faz sentido."],
+["A importância de poupar","Poupar significa separar uma parte do dinheiro para utilizar no futuro. É uma forma de se preparar para objetivos."],
+["Reserva para imprevistos","Uma reserva financeira pode ajudar em situações inesperadas. Ela deve ser construída aos poucos e com planejamento."],
+["Metas de curto prazo","São objetivos que podem ser alcançados em pouco tempo. Exemplo: juntar dinheiro para comprar um material escolar."],
+["Metas de longo prazo","São objetivos que exigem mais tempo e organização. O segredo é dividir a meta em pequenas etapas."],
+["O que são juros?","Juros são valores cobrados ou recebidos pelo uso do dinheiro ao longo do tempo. Entender isso ajuda a avaliar empréstimos e investimentos."],
+["Atenção ao crédito","Crédito permite comprar ou pagar depois, mas pode gerar dívidas. Antes de assumir um compromisso, entenda o custo total."],
+["Cartão de crédito","O cartão não representa dinheiro extra. Os gastos realizados precisam ser pagos e devem caber no planejamento."],
+["Evite dívidas","Antes de parcelar uma compra, verifique o valor de cada parcela e o total. Evite assumir compromissos que não consegue pagar."],
+["Golpes financeiros","Desconfie de promessas de dinheiro fácil, pedidos urgentes de pagamento e ofertas boas demais para ser verdade."],
+["Compras pela internet","Verifique a reputação da loja, confira o endereço do site e nunca compartilhe senhas ou códigos de segurança."],
+["O que é investimento?","Investir é aplicar dinheiro buscando um resultado futuro. Todo investimento precisa ser entendido antes de qualquer decisão."],
+["Risco e retorno","Possibilidades de ganhos maiores podem envolver riscos maiores. Não existe promessa de lucro garantido."],
+["Consumo consciente","Comprar com responsabilidade significa pensar no impacto da escolha, evitar desperdícios e valorizar o que já possui."],
+["Dinheiro e família","Conversar sobre planejamento e prioridades pode ajudar a família a organizar objetivos e decisões financeiras."],
+["Aprenda continuamente","O mundo financeiro muda. Buscar informações confiáveis e estudar ajuda a desenvolver melhores hábitos."],
+["Seu plano financeiro","Escolha uma meta, anote quanto precisa guardar e acompanhe seu progresso. Revise seu plano quando necessário."],
+["Pequenas atitudes, grandes mudanças","Organização, paciência e constância são atitudes importantes. O resultado aparece com o tempo e com boas escolhas."],
+["Conclusão","O dinheiro é uma ferramenta. Aprender a cuidar dele permite fazer escolhas mais conscientes e planejar o futuro. Comece aos poucos e continue aprendendo. Obrigado por ler!"]
+];
+let current=0;
+const content=document.getElementById("content");
+const number=document.getElementById("number");
+const count=document.getElementById("count");
+const back=document.getElementById("back");
+const forward=document.getElementById("forward");
+function showPage(){
+content.innerHTML="<h2>"+pages[current][0]+"</h2><p>"+pages[current][1]+"</p>";
+number.textContent="DINHEIRO INTELIGENTE • "+(current+1);
+count.textContent="Página "+(current+1)+" de "+pages.length;
+back.disabled=current===0;
+forward.disabled=current===pages.length-1;
+}
+function change(step){
+current=Math.max(0,Math.min(pages.length-1,current+step));
+showPage();
+}
+let start=0;
+document.getElementById("book").addEventListener("touchstart",e=>{start=e.touches[0].clientX},{passive:true});
+document.getElementById("book").addEventListener("touchend",e=>{
+let diff=e.changedTouches[0].clientX-start;
+if(diff>50)change(-1);
+if(diff< -50)change(1);
+},{passive:true});
+showPage();
+</script>
+</body>
+</html>
